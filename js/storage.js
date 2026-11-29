@@ -11,6 +11,8 @@
     THEME: 'alice_lapas_purwakarta_theme_v1'
   };
 
+  const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzx827QwFFOb-uWIcZRQpT4Zz00DO48GHAhfxHwOEVELy6K8x-2LxzIFa_Ds0Cny9gb/exec';
+
   const IDB_NAME = 'alice_lapas_purwakarta_db';
   const IDB_VERSION = 1;
   const PHOTO_STORE = 'photos';
@@ -78,16 +80,13 @@
   }
 
   function getGasUrl() {
-    return (localStorage.getItem(STORAGE_KEYS.GAS_URL) || '').trim();
+    const saved = localStorage.getItem(STORAGE_KEYS.GAS_URL);
+    if (saved === null) return DEFAULT_GAS_URL;
+    return saved.trim();
   }
 
   function setGasUrl(url) {
-    const clean = (url || '').trim();
-    if (clean) {
-      localStorage.setItem(STORAGE_KEYS.GAS_URL, clean);
-    } else {
-      localStorage.removeItem(STORAGE_KEYS.GAS_URL);
-    }
+    localStorage.setItem(STORAGE_KEYS.GAS_URL, (url || '').trim());
   }
 
   async function saveReport(record, photos = []) {

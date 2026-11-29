@@ -54,4 +54,4 @@ alice-lapas-purwakarta/
    - *Who has access*: **Anyone**
    - Setujui izin akses **Google Sheets** dan **Google Drive** saat muncul dialog otorisasi. Foto akan otomatis disimpan di folder Drive **`ALICE - Arsip Foto Atensi`**.
 5. Salin URL Web App (`https://script.google.com/macros/s/.../exec`).
-6. Di halaman web ALICE, klik tombol **Backend** di kanan atas, tempel URL tersebut, lalu klik **Simpan URL**.
+6. Di halaman web ALICE, URL Web App default sudah terpasang otomatis. Anda juga dapat mengganti atau memutuskannya kapan saja melalui tombol **Backend** di kanan atas.

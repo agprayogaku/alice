@@ -944,6 +944,9 @@
     selectType('polos', false);
     renderPhotos();
     renderArchiveTable();
+    if (storage.getGasUrl()) {
+      storage.fetchFromBackend().then(() => renderArchiveTable()).catch(() => {});
+    }
   }
 
   init();
