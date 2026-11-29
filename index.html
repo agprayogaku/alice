@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALICE — Generator Atensi Otomatis | Lapas Kelas IIB Purwakarta</title>
+  <meta name="description" content="Portal Generator Atensi Pimpinan Otomatis — Tim Divisi Humas Lembaga Pemasyarakatan Kelas IIB Purwakarta." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/shadcn-tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#halaman-muka" class="brand" data-nav="home">
+        <div class="brand-logos" aria-hidden="true">
+          <img src="./assets/kemenimipas.png" alt="Logo Kemenimipas" />
+          <img src="./assets/pemasyarakatan.png" alt="Logo Pemasyarakatan" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Lapas Purwakarta</span>
+          <span class="brand-subtitle">ALICE • Generator Atensi</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <button class="nav-link active" data-nav="polos" type="button">Polos</button>
+        <button class="nav-link" data-nav="kunjungan" type="button">Kunjungan</button>
+        <button class="nav-link" data-nav="kegiatan" type="button">Kegiatan</button>
+        <button class="nav-link" data-nav="apel-pagi" type="button">Apel Pagi</button>
+        <button class="nav-link" data-nav="astekpam" type="button">Astekpam</button>
+        <button class="nav-link" data-nav="arsip" type="button">
+          Arsip <span class="badge badge-secondary" id="nav-archive-count">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-open-settings" class="btn btn-outline btn-sm" type="button" title="Pengaturan Backend Google Apps Script">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span class="hide-sm">Backend</span>
+        </button>
+
+        <button id="btn-theme-toggle" class="btn btn-outline btn-icon" type="button" aria-label="Ganti Tema Gelap/Terang" title="Ganti Tema">
+          <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button id="btn-mobile-menu" class="btn btn-outline btn-icon mobile-menu-btn" type="button" aria-label="Buka Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="mobile-nav" aria-label="Menu Mobile">
+      <button class="nav-link active" data-nav="polos" type="button">Atensi Polos</button>
+      <button class="nav-link" data-nav="kunjungan" type="button">Atensi Kunjungan</button>
+      <button class="nav-link" data-nav="kegiatan" type="button">Atensi Kegiatan</button>
+      <button class="nav-link" data-nav="apel-pagi" type="button">Atensi Apel Pagi</button>
+      <button class="nav-link" data-nav="astekpam" type="button">Atensi Astekpam</button>
+      <button class="nav-link" data-nav="arsip" type="button">Arsip Laporan</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="halaman-muka" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          <span class="badge badge-primary">Lembaga Pemasyarakatan Kelas IIB Purwakarta</span>
+          <span class="badge badge-outline" id="backend-status-badge">Mode Lokal</span>
+        </div>
+        <h1 class="hero-title">Generator Atensi Pimpinan Otomatis</h1>
+        <p class="hero-desc">
+          Susun laporan atensi pimpinan secara cepat, rapi, dan terstandar lengkap dengan validasi foto
+          <em>landscape</em>, pratinjau dokumen cetak PDF, serta dukungan arsip terintegrasi Google Apps Script.
+        </p>
+        <div class="hero-actions">
+          <a href="#workspace" class="btn btn-primary btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/>
+            </svg>
+            Mulai Buat Atensi
+          </a>
+          <button class="btn btn-outline btn-lg" data-nav="arsip" type="button">
+            Lihat Arsip Laporan
+          </button>
+        </div>
+      </div>
+
+      <div class="card alice-card">
+        <div class="brand-emblem" style="width: 3.25rem; height: 3.25rem;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <h2 style="font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em;">ALICE</h2>
+          <p class="card-description">Sistem Pelaporan Humas Lapas Purwakarta</p>
+        </div>
+        <div class="alice-acronym" aria-label="Kepanjangan ALICE">
+          <div class="alice-letter"><strong>A</strong><span>Atensi</span></div>
+          <div class="alice-letter"><strong>L</strong><span>Laporan</span></div>
+          <div class="alice-letter"><strong>I</strong><span>Integratif</span></div>
+          <div class="alice-letter"><strong>C</strong><span>Cepat</span></div>
+          <div class="alice-letter"><strong>E</strong><span>Efisien</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" style="flex: 1;">
+    <!-- Peringatan Foto Landscape -->
+    <section class="section no-print" style="padding-bottom: 0.5rem;">
+      <div class="alert alert-warning" role="alert">
+        <svg class="alert-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="hsl(32 95% 44%)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+        </svg>
+        <div>
+          <div class="alert-title">PERHATIAN! Gunakan Mode Pengambilan Foto Landscape (Miring)</div>
+          <div class="alert-desc">
+            Pastikan saat pengambilan foto dokumentasi menggunakan posisi <strong><em>landscape</em> (horizontal/miring)</strong> untuk hasil tata letak atensi yang maksimal. Sistem akan otomatis mengecek rasio foto yang Anda unggah.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilihan Jenis Atensi -->
+    <section id="workspace" class="section no-print" style="padding-bottom: 1rem;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Pilih Jenis Laporan Atensi</h2>
+          <p class="section-subtitle">Pilih templat laporan sesuai kegiatan yang akan dilaporkan.</p>
+        </div>
+        <button id="btn-reset-form" class="btn btn-ghost btn-sm" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+          Reset Formulir
+        </button>
+      </div>
+
+      <div class="category-grid" id="category-grid" role="tablist" aria-label="Jenis Atensi">
+        <button class="category-card active" data-type="polos" role="tab" aria-selected="true" type="button">
+          <div class="category-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/>
+            </svg>
+          </div>
+          <div class="category-name">Atensi Polos</div>
+          <div class="category-desc">Format bebas untuk laporan khusus, insidentil, atau atensi umum pimpinan.</div>
+        </button>
+
+        <button class="category-card" data-type="kunjungan" role="tab" aria-selected="false" type="button">
+          <div class="category-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div class="category-name">Atensi Kunjungan</div>
+          <div class="category-desc">Rekap layanan kunjungan tatap muka, jumlah pengunjung, WBP, & barang titipan.</div>
+        </button>
+
+        <button class="category-card" data-type="kegiatan" role="tab" aria-selected="false" type="button">
+          <div class="category-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+            </svg>
+          </div>
+          <div class="category-name">Atensi Kegiatan</div>
+          <div class="category-desc">Laporan pembinaan WBP, giat kerja sama, sosialisasi, dan acara kedinasan.</div>
+        </button>
+
+        <button class="category-card" data-type="apel-pagi" role="tab" aria-selected="false" type="button">
+          <div class="category-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/>
+            </svg>
+          </div>
+          <div class="category-name">Atensi Apel Pagi</div>
+          <div class="category-desc">Laporan kekuatan pegawai, pembina apel, dan pokok amanat apel pagi/sore.</div>
+        </button>
+
+        <button class="category-card" data-type="astekpam" role="tab" aria-selected="false" type="button">
+          <div class="category-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <div class="category-name">Atensi Astekpam</div>
+          <div class="category-desc">Serah terima regu pengamanan, jumlah penghuni WBP, dan situasi kamtib.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Generator Workspace View -->
+    <section id="generator-view" class="section" style="padding-top: 0.75rem;">
+      <div class="workspace-grid">
+        <!-- Left: Dynamic Form -->
+        <div class="card no-print">
+          <div class="card-header">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <h3 class="card-title" id="form-panel-title">Formulir Atensi Polos</h3>
+              <span class="badge badge-secondary" id="form-panel-badge">Polos</span>
+            </div>
+            <p class="card-description" id="form-panel-desc">Lengkapi data laporan di bawah ini; pratinjau akan diperbarui secara otomatis.</p>
+          </div>
+
+          <div class="card-content">
+            <form id="atensi-form" novalidate>
+              <div id="dynamic-fields" class="form-grid"></div>
+
+              <!-- Section 2: Foto Kegiatan -->
+              <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid hsl(var(--border));">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.6rem;">
+                  <label id="photo-section-label" class="label">2. Dokumentasi Foto Kegiatan (Maks. 6 Foto)</label>
+                  <span id="photo-status-pill" class="badge badge-outline">0 foto</span>
+                </div>
+
+                <!-- Mode Umum (1-4 Foto Landscape) -->
+                <div id="standard-photo-section">
+                  <div id="photo-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Unggah Foto Kegiatan">
+                    <input id="photo-input" type="file" accept="image/*" multiple class="hidden" />
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 0.4rem; color: hsl(var(--muted-foreground));">
+                      <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                    </svg>
+                    <p style="font-size: 0.85rem; font-weight: 500;">Klik atau seret foto ke sini</p>
+                    <p class="input-hint">Format JPG/PNG/WebP • Disarankan posisi <strong>Landscape</strong> (lebar &gt; tinggi)</p>
+                  </div>
+
+                  <div id="portrait-warning" class="alert alert-destructive hidden" style="margin-top: 0.75rem;">
+                    <svg class="alert-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--destructive))" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+                    </svg>
+                    <div>
+                      <div class="alert-title">Terdeteksi Foto Portrait (Tegak)</div>
+                      <div class="alert-desc">Satu atau lebih foto memiliki orientasi tegak. Disarankan menggantinya dengan foto posisi <em>landscape</em> agar tidak terpotong di dokumen laporan.</div>
+                    </div>
+                  </div>
+
+                  <div id="photo-grid" class="photo-grid"></div>
+                </div>
+
+                <!-- Mode Khusus Apel Pagi (8 Slot Terarah) -->
+                <div id="apel-photo-section" class="hidden">
+                  <p class="input-hint" style="margin-bottom: 0.75rem;">
+                    Khusus <strong>Apel Pagi</strong>: hanya slot <strong>Peserta Apel</strong> yang berorientasi <strong>Landscape</strong>; 7 slot petugas lainnya berorientasi <strong>Portrait</strong>.
+                  </p>
+                  <input id="apel-slot-input" type="file" accept="image/*" class="hidden" />
+                  <div id="apel-slots-grid" class="apel-slots-grid"></div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="card-footer">
+            <button id="btn-copy-ai-prompt" class="btn btn-outline btn-sm" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+              </svg>
+              Salin Prompt AI
+            </button>
+            <div style="display: flex; gap: 0.5rem;">
+              <button id="btn-save-archive" class="btn btn-primary btn-sm" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Simpan ke Arsip
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Preview Panel -->
+        <div class="card sticky-preview preview-panel">
+          <div class="card-header no-print">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+              <h3 class="card-title">Pratinjau Hasil Atensi</h3>
+              <div class="tabs-list" role="tablist">
+                <button class="tab-trigger active" data-preview-tab="text" type="button">Teks WA</button>
+                <button class="tab-trigger" data-preview-tab="collage" type="button">Kolase Foto</button>
+                <button class="tab-trigger" data-preview-tab="doc" type="button">Dokumen / PDF</button>
+              </div>
+            </div>
+            <p class="card-description">Salin teks untuk WhatsApp, unduh kolase foto PNG, atau cetak dokumen PDF.</p>
+          </div>
+
+          <div class="card-content">
+            <!-- Text Preview -->
+            <div id="preview-text-wrap" class="no-print">
+              <pre id="preview-text" class="preview-output"></pre>
+            </div>
+
+            <!-- Collage Preview -->
+            <div id="preview-collage-wrap" class="hidden no-print">
+              <div class="collage-controls">
+                <div id="collage-layout-wrap" class="form-group">
+                  <label class="label" for="collage-layout-trigger">Template Bingkai Kolase</label>
+                  <div id="collage-layout-select" class="select-custom">
+                    <button type="button" id="collage-layout-trigger" class="select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                      <span class="select-value">Otomatis (Sesuai Jumlah Foto)</span>
+                      <svg class="select-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"/>
+                      </svg>
+                    </button>
+                    <div class="select-menu" role="listbox">
+                      <button type="button" role="option" aria-selected="true" class="select-option selected" data-layout-opt="auto">Otomatis (Sesuai Jumlah Foto)</button>
+                      <button type="button" role="option" aria-selected="false" class="select-option" data-layout-opt="2">Template 2 Frame</button>
+                      <button type="button" role="option" aria-selected="false" class="select-option" data-layout-opt="4">Template 4 Frame</button>
+                      <button type="button" role="option" aria-selected="false" class="select-option" data-layout-opt="6">Template 6 Frame</button>
+                    </div>
+                  </div>
+                </div>
+                <input id="collage-custom-title" class="input" type="text" placeholder="Judul khusus kolase (opsional, default dari Judul Kegiatan)" />
+                <label class="collage-checkbox">
+                  <input id="collage-draw-header" type="checkbox" checked />
+                  <span>Tulis Judul &amp; Tanggal otomatis (untuk template polos)</span>
+                </label>
+              </div>
+              <div class="collage-stage">
+                <canvas id="collage-canvas" width="1200" height="1200"></canvas>
+              </div>
+            </div>
+
+            <!-- Document Sheet Preview -->
+            <div id="preview-doc-wrap" class="hidden">
+              <div id="preview-doc" class="doc-sheet"></div>
+            </div>
+          </div>
+
+          <div class="card-footer no-print" style="flex-wrap: wrap;">
+            <button id="btn-copy-text" class="btn btn-primary btn-sm" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              Salin Teks
+            </button>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="btn-download-collage" class="btn btn-outline btn-sm" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+                </svg>
+                Unduh Kolase PNG
+              </button>
+              <button id="btn-print-doc" class="btn btn-outline btn-sm" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>
+                </svg>
+                Cetak / PDF
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive View -->
+    <section id="arsip-view" class="section hidden no-print">
+      <div class="card">
+        <div class="card-header">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+            <div>
+              <h3 class="card-title">Arsip Laporan Atensi</h3>
+              <p class="card-description">Riwayat laporan &amp; foto tersimpan lokal di browser (IndexedDB) serta Google Sheets/Drive bila backend aktif.</p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button id="btn-sync-backend" class="btn btn-outline btn-sm" type="button">Sinkronisasi Cloud</button>
+              <button id="btn-export-json" class="btn btn-outline btn-sm" type="button">Ekspor JSON</button>
+              <button id="btn-back-to-generator" class="btn btn-primary btn-sm" type="button">Kembali ke Generator</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-content">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Tanggal & Jam</th>
+                  <th>Jenis</th>
+                  <th>Perihal / Judul</th>
+                  <th>Pelaksana</th>
+                  <th>Foto</th>
+                  <th>Status</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="archive-tbody"></tbody>
+            </table>
+          </div>
+          <div id="archive-empty" class="hidden" style="text-align: center; padding: 2.5rem 1rem; color: hsl(var(--muted-foreground));">
+            Belum ada laporan yang disimpan ke arsip.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bantuan AI Section -->
+    <section class="section no-print" style="border-top: 1px solid hsl(var(--border));">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Butuh Bantuan AI?</h2>
+          <p class="section-subtitle">Gunakan asisten AI berikut untuk merapikan narasi laporan atensi. Klik <strong>Salin Prompt AI</strong> di formulir lalu tempelkan ke salah satu platform di bawah.</p>
+        </div>
+      </div>
+
+      <div class="ai-grid">
+        <div class="card ai-card">
+          <div class="ai-card-head">
+            <div class="ai-logo">C</div>
+            <div>
+              <div class="card-title" style="font-size: 0.95rem;">Claude</div>
+              <div class="card-description" style="font-size: 0.75rem;">Anthropic</div>
+            </div>
+          </div>
+          <a href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width: 100%;">
+            Buka Claude &rarr;
+          </a>
+        </div>
+
+        <div class="card ai-card">
+          <div class="ai-card-head">
+            <div class="ai-logo">G</div>
+            <div>
+              <div class="card-title" style="font-size: 0.95rem;">ChatGPT</div>
+              <div class="card-description" style="font-size: 0.75rem;">OpenAI</div>
+            </div>
+          </div>
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width: 100%;">
+            Buka ChatGPT &rarr;
+          </a>
+        </div>
+
+        <div class="card ai-card">
+          <div class="ai-card-head">
+            <div class="ai-logo">✦</div>
+            <div>
+              <div class="card-title" style="font-size: 0.95rem;">Gemini</div>
+              <div class="card-description" style="font-size: 0.75rem;">Google AI</div>
+            </div>
+          </div>
+          <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width: 100%;">
+            Buka Gemini &rarr;
+          </a>
+        </div>
+
+        <div class="card ai-card">
+          <div class="ai-card-head">
+            <div class="ai-logo">X</div>
+            <div>
+              <div class="card-title" style="font-size: 0.95rem;">Grok</div>
+              <div class="card-description" style="font-size: 0.75rem;">xAI</div>
+            </div>
+          </div>
+          <a href="https://grok.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width: 100%;">
+            Buka Grok &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Copyright &copy; 2026 | Tim Divisi Humas Lapas Purwakarta | All Rights Reserved</div>
+      <div>ALICE — Atensi, Laporan, Integratif, Cepat, Efisien</div>
+    </div>
+  </footer>
+
+  <!-- Backend Settings Dialog -->
+  <div id="settings-dialog" class="dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="dialog">
+      <div class="card-header">
+        <h3 id="settings-title" class="card-title">Pengaturan Backend Google Apps Script</h3>
+        <p class="card-description">Opsional: Hubungkan ke Web App Google Apps Script untuk menyimpan arsip ke Google Sheets &amp; foto ke Google Drive.</p>
+      </div>
+      <div class="card-content" style="display: flex; flex-direction: column; gap: 0.9rem;">
+        <div class="form-group">
+          <label class="label" for="gas-url-input">URL Web App Google Apps Script</label>
+          <input id="gas-url-input" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          <span class="input-hint">Kosongkan jika hanya ingin menyimpan arsip secara lokal di browser. Lihat <code>gas-backend/Code.gs</code> untuk kode servernya.</span>
+        </div>
+      </div>
+      <div class="card-footer">
+        <button id="btn-close-settings" class="btn btn-ghost btn-sm" type="button">Tutup</button>
+        <div style="display: flex; gap: 0.5rem;">
+          <button id="btn-clear-gas" class="btn btn-outline btn-sm" type="button">Putuskan</button>
+          <button id="btn-save-gas" class="btn btn-primary btn-sm" type="button">Simpan URL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./js/templates.js"></script>
+  <script src="./js/storage.js"></script>
+  <script src="./js/collage.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
